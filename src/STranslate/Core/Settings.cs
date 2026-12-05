@@ -238,7 +238,7 @@ public partial class Settings : ObservableObject
     /// </summary>
     [ObservableProperty] public partial TextSeparatorHandleScope TextSeparatorHandleScopes { get; set; } = TextSeparatorHandleScope.Crossword;
 
-    [ObservableProperty] public partial bool PreferUiaForSelectedText { get; set; } = true;
+    [ObservableProperty] public partial bool PreferUiaForSelectedText { get; set; } = false;
 
     /// <summary>
     /// 划词后等待剪贴板写入文本的最长时间（毫秒）。

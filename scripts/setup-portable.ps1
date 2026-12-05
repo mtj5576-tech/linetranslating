@@ -33,6 +33,7 @@ foreach ($d in $dirs) {
   "HideWhenDeactivated": true,
   "IsMouseSelectionTranslationEnabled": true,
   "IsMouseSelectionIconEnabled": false,
+  "PreferUiaForSelectedText": false,
   "WindowScreen": "followMouse",
   "AutoCheckUpdate": false
 }

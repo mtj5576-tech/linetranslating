@@ -75,9 +75,13 @@ internal sealed class UiaTextReader(Func<string?>? readSelection = null)
         if (source == null)
             return null;
 
-        // 未选择文字时 GetSelection 返回空范围，GetText 返回空字符串。
+        // 未选择文字时 GetSelection 返回空范围，GetText 返回空字符串；限制单次读取长度避免部分提供程序在 -1 时触发访问冲突。
         var pattern = (TextPattern)source.GetCurrentPattern(TextPattern.Pattern);
-        return string.Concat(pattern.GetSelection().Select(range => range.GetText(-1)));
+        var ranges = pattern.GetSelection();
+        if (ranges == null || ranges.Length == 0)
+            return null;
+
+        return string.Concat(ranges.Where(range => range != null).Select(range => range.GetText(8192) ?? string.Empty));
     }
 
     /// <summary>

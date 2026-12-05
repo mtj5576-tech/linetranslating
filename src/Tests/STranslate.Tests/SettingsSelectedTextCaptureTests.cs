@@ -6,12 +6,12 @@ namespace STranslate.Tests;
 public class SettingsSelectedTextCaptureTests
 {
     [Fact]
-    public void LegacySettingsPreferUiaByDefault()
+    public void LegacySettingsDisableUiaByDefault()
     {
         var settings = JsonSerializer.Deserialize<Settings>("{}");
 
         Assert.NotNull(settings);
-        Assert.True(settings.PreferUiaForSelectedText);
+        Assert.False(settings.PreferUiaForSelectedText);
     }
 
     [Fact]

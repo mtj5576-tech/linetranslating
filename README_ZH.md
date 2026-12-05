@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="./images/linetranslating-logo.png" width="128" alt="LineTranslating Logo" />
+
 <h1>LineTranslating</h1>
 
 <p>Windows 全局鼠标划词直出翻译弹窗 + 微软 Edge 神经网络真人发音工具</p>
@@ -24,6 +26,7 @@ LineTranslating 是一款基于 WPF（.NET 10）的 Windows 全局划词翻译�
    - 默认开启全局鼠标划词直译（`IsMouseSelectionTranslationEnabled = true`）并将弹窗位置设为跟随鼠标（`WindowScreen = FollowMouse`）。
    - 优化跟随鼠标模式下的窗口生命周期：不再强制永久置顶锁定，每次划选都在当前鼠标旁弹出；点击窗外或按 `Esc` 自动隐藏，点击标题栏图钉仍可手动固定。
    - 新增前台进程归属检查，在翻译弹窗内划选复制文本时不会误触发重新翻译。
+   - 默认关闭易在部分应用中触发 .NET 10 原生 `0xc0000005`（`RawTextRange_GetText`）崩溃的 UIA 优先取词（`PreferUiaForSelectedText = false`），默认走安全的剪贴板备份还原取词链路，并为 UIA 读取增加单次长度上限兜底。
 
 2. **直连微软官方 Edge 神经网络真人发音（免费、免密钥、免第三方中转）**
    - 替换原内置 Edge TTS 插件中失效的第三方中转接口，新增 `EdgeTtsClient.cs`，通过 WebSocket + v2 `Sec-MS-GEC` 鉴权直接连接微软官方 Edge 朗读服务，并支持 403 时自动同步服务器时钟偏差重试。
@@ -52,8 +55,9 @@ LineTranslating 是一款基于 WPF（.NET 10）的 Windows 全局划词翻译�
 git clone https://github.com/mtj5576-tech/linetranslating.git
 cd linetranslating
 
-# 2. Release 模式编译
+# 2. 编译插件并发布 win-x64 独立运行版（支持开机自启动与直接双击，无需系统全局安装 .NET 10）
 dotnet build .\src\STranslate.slnx -c Release
+dotnet publish .\src\STranslate\STranslate.csproj -c Release -r win-x64 --self-contained true -o .\src\.artifacts\Release
 
 # 3. 清理冗余插件副本并初始化开箱即用的便携配置
 powershell -ExecutionPolicy Bypass -File .\scripts\setup-portable.ps1
